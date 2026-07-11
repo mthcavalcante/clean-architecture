@@ -1,0 +1,36 @@
+### Criar uma Order (REST) — popula o banco para o teste de listagem
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "1",
+  "price": 100.5,
+  "tax": 10.0
+}
+
+### Criar outra Order (REST)
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "2",
+  "price": 250.0,
+  "tax": 25.5
+}
+
+### Listar Orders (REST)
+GET http://localhost:8000/order
+
+### Listar Orders (GraphQL)
+# GraphiQL disponível em http://localhost:8080/query
+POST http://localhost:8080/query
+Content-Type: application/json
+
+{
+  "query": "query { listOrders { id price tax final_price } }"
+}
+
+### Listar Orders (gRPC)
+# O serviço gRPC roda em localhost:50051 e expõe reflection.
+# Use grpcurl (não é uma requisição HTTP, execute no terminal):
+#   grpcurl -plaintext -d '{}' localhost:50051 pb.OrderService/ListOrders

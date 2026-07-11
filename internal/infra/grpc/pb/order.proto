@@ -1,0 +1,20 @@
+syntax = "proto3";
+package pb;
+option go_package = "clean-architecture/internal/infra/grpc/pb";
+
+message Order {
+  string id = 1;
+  double price = 2;
+  double tax = 3;
+  double final_price = 4;
+}
+
+message Blank {}
+
+message OrderList {
+  repeated Order orders = 1;
+}
+
+service OrderService {
+  rpc ListOrders(Blank) returns (OrderList);
+}
